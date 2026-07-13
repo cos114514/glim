@@ -26,8 +26,8 @@ find_package(Boost REQUIRED serialization)
 find_package(Eigen3 REQUIRED)
 find_package(GTSAM 4.2 REQUIRED)
 find_package(gtsam_points 1.2.0 REQUIRED)
-find_package(OpenMP REQUIRED)
 find_package(spdlog REQUIRED)
+find_package(glfw3 CONFIG REQUIRED)
 
 if(BUILD_WITH_VIEWER)
   find_package(Iridescence REQUIRED)
@@ -110,8 +110,8 @@ target_link_libraries(glim
   Eigen3::Eigen
   gtsam
   gtsam_points::gtsam_points
-  OpenMP::OpenMP_CXX
   spdlog::spdlog
+  glfw
   $<TARGET_NAME_IF_EXISTS:Iridescence::Iridescence>
   ${OpenCV_LIBRARIES}
 )

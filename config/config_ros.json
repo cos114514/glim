@@ -52,10 +52,11 @@
     // IMU config
     "imu_time_offset": 0.0,
     "points_time_offset": 0.0,
-    "acc_scale": 0.0, // Auto-detect if zero
+    "playback_speed": 0.5,
+    "acc_scale": 1.0, // /imu from witmotion_driver is already in [m/s^2]
     // TF config
-    "imu_frame_id": "", // Auto-detect if blank
-    "lidar_frame_id": "", // Auto-detect if blank
+    "imu_frame_id": "imu",
+    "lidar_frame_id": "pandarxt32",
     "base_frame_id": "", // If blank, IMU frame ID is used
     "odom_frame_id": "odom",
     "map_frame_id": "map",
@@ -69,8 +70,8 @@
       // "libimu_validator.so"
     ],
     // Topics
-    "imu_topic": "/os_cloud_node/imu",
-    "points_topic": "/os_cloud_node/points",
+    "imu_topic": "/imu",
+    "points_topic": "/lidar_points",
     "image_topic": "/image",
     // QoS options
     "imu_qos": {
